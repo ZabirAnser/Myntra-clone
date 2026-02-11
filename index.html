@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shopping for Women, Men, Kids Fashion & Lifestyle - Myntra Clone</title>
+    <style>
+
+        /* --- ANIMATION STYLES --- */
+
+/* 1. Base class for scroll elements */
+.reveal-item {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+/* 2. The class JS will add to make elements visible */
+.reveal-item.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 3. Search Bar Animation State */
+.search-input {
+    transition: all 0.3s ease; /* Smooth transition for width/shadow */
+}
+.search-input.focused {
+    background-color: #fff;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    border-color: #ddd;
+}
+
+/* 4. Hover Zoom for Images (Optional polish) */
+.star-card, .cat-card, .circle-item {
+    overflow: hidden; /* Ensures image doesn't spill out on zoom */
+}
+.star-card img, .cat-card img, .circle-item img {
+    transition: transform 0.5s ease;
+}
+.star-card:hover img, .cat-card:hover img, .circle-item:hover img {
+    transform: scale(1.05);
+}
+
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: assistant, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --primary-pink: #ff3f6c;
+            --text-black: #282c3f;
+            --text-gray: #535766;
+            --bg-gray: #f5f6f6;
+            --border-color: #eaeaec;
+        }
+
+        body {
+            color: var(--text-black);
+            background-color: #fff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER / NAVBAR */
+        header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            box-shadow: 0 4px 12px 0 rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            height: 80px;
+            padding: 0 50px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo-img {
+            height: 50px;   /* adjust as needed */
+            width: auto;
+            display: block;
+        }
+
+
+        .nav-links {
+            display: flex;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            color: var(--text-black);
+            height: 100%;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            border-bottom: 4px solid var(--primary-pink);
+        }
+
+        .nav-item sup {
+            font-size: 10px;
+            color: var(--primary-pink);
+            margin-left: 2px;
+        }
+
+        .search-bar {
+            flex-grow: 1;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 10px 10px 10px 40px;
+            background-color: #f5f5f6;
+            border: 1px solid #f5f5f6;
+            border-radius: 4px;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94969f;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 25px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+       .action-icon {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    margin-bottom: 4px;
+}
+
+
+        /* HERO SECTION */
+        .hero-banner {
+            width: 100%;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-height: 1790px;
+            object-fit: cover;
+        }
+
+        /* CIRCULAR CATEGORIES (Budget Buys) */
+        .category-row {
+            padding: 40px 30px;
+            display: flex;
+            justify-content: space-evenly;
+            background-color: #fff;
+        }
+
+        .circle-item {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .circle-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%; /* Makes image circular */
+            background-color: #eee;
+            margin-bottom: 10px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+
+        .circle-text h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-gray);
+        }
+
+        .circle-text p {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-black);
+        }
+
+        /* SECTION HEADERS */
+        .section-heading {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-black);
+        }
+
+        /* RISING STARS GRID */
+        .rising-stars-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0; /* Myntra style grids usually have no gap */
+            padding: 0 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .star-card {
+            background: #fff;
+            border: 1px solid #eaeaec;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .star-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #f4f4f4;
+        }
+
+        .star-info {
+            padding: 15px;
+            text-align: center;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Overlay effect */
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            color: white;
+        }
+
+        .star-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .star-info p {
+            font-size: 14px;
+        }
+
+        /* SHOP BY CATEGORY GRID */
+        .shop-category-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr); /* 6 items per row as per PDF page 3 */
+            gap: 15px;
+            padding: 20px 40px;
+            background-color: #fff;
+        }
+
+        .cat-card {
+            background-color: #fff;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s;
+            text-align: center;
+        }
+
+        .cat-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .cat-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .cat-details {
+            padding: 10px;
+            background-color: #ff6f61; /* Orange/Red bg seen in PDF */
+            color: white;
+        }
+
+        .cat-details h4 {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .cat-details h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .cat-details span {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #fbfbfb;
+            padding: 50px 50px 20px;
+            margin-top: 50px;
+            border-top: 1px solid #eaeaec;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .footer-col h5 {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-col ul li a {
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--text-black);
+            font-weight: 600;
+        }
+
+        .app-links img {
+            height: 40px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #ddd; /* Placeholder for app store buttons */
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaec;
+        }
+
+        .seo-text h6 {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: var(--text-black);
+        }
+
+        .seo-text p {
+            font-size: 12px;
+            color: #94969f;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .shop-category-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .rising-stars-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 0 15px; }
+            .nav-links, .search-bar { display: none; } /* Simplified mobile nav */
+            .shop-category-grid { grid-template-columns: repeat(2, 1fr); }
+            .rising-stars-grid { grid-template-columns: repeat(1, 1fr); }
+            .circle-img { width: 100px; height: 100px; }
+            .category-row { overflow-x: scroll; justify-content: start; gap: 20px;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+             <div class="logo-container">
+                <a href="#" class="logo-placeholder">
+                   <img src="images/logo.jpg" alt="Logo" class="logo-img">
+                 </a>
+             </div>
+            
+            <nav class="nav-links">
+                <div class="nav-item">Men</div>
+                <div class="nav-item">Women</div>
+                <div class="nav-item">Kids</div>
+                <div class="nav-item">Home</div>
+                <div class="nav-item">Beauty</div>
+                <div class="nav-item">Studio <sup>NEW</sup></div>
+            </nav>
+
+            <div class="search-bar">
+                <span class="search-icon">&#128269;</span>
+                <input type="text" placeholder="Search for products, brands and more" class="search-input">
+            </div>
+
+            <div class="user-actions">
+    <div class="action-item">
+        <img src="images/Screenshot 2026-01-18 032550.png" class="action-icon" alt="Profile">
+        <span>Profile</span>
+    </div>
+    <div class="action-item">
+        <img src="images/Screenshot 2026-01-18 032554.png" class="action-icon" alt="Wishlist">
+        <span>Wishlist</span>
+    </div>
+    <div class="action-item">
+        <img src="images/Screenshot 2026-01-18 032558.png" class="action-icon" alt="Bag">
+        <span>Bag</span>
+    </div>
+</div>
+
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <img src="images/Screenshot 2026-01-18 020800.png" alt="Hero Banner" class="hero-img">
+        </section>
+
+        <section class="category-row">
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 021734.png" alt="Backpacks" class="circle-img">
+                <div class="circle-text">
+                    <h4>Durable Backpacks</h4>
+                    <p>UNDER ₹549</p>
+                </div>
+            </div>
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 022031.png" alt="Bedsheets" class="circle-img">
+                <div class="circle-text">
+                    <h4>Soft Bedsheets</h4>
+                    <p>UNDER ₹249</p>
+                </div>
+            </div>
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 022421.png" alt="Lotions" class="circle-img">
+                <div class="circle-text">
+                    <h4>Body Lotions</h4>
+                    <p>UNDER ₹199</p>
+                </div>
+            </div>
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 023211.png" alt="Conditioners" class="circle-img">
+                <div class="circle-text">
+                    <h4>Conditioners</h4>
+                    <p>UNDER ₹149</p>
+                </div>
+            </div>
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 023019.png" alt="Day Creams" class="circle-img">
+                <div class="circle-text">
+                    <h4>Day Creams</h4>
+                    <p>UNDER ₹199</p>
+                </div>
+            </div>
+            <div class="circle-item">
+                <img src="images/Screenshot 2026-01-18 023510.png" alt="Sunscreens" class="circle-img">
+                <div class="circle-text">
+                    <h4>Sunscreens</h4>
+                    <p>UNDER ₹399</p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-heading">RISING STARS</h2>
+        <section class="rising-stars-grid">
+            <div class="star-card">
+                <img src="images/Screenshot 2026-01-18 023737.png" alt="Shoes" class="star-img">
+                <div class="star-info">
+                    <h3>MIN. 50% OFF</h3>
+                    <p>Walk The Vibe.</p>
+                </div>
+            </div>
+            <div class="star-card">
+                <img src="images/Screenshot 2026-01-18 024335.png" alt="Bags" class="star-img">
+                <div class="star-info">
+                    <h3>MIN. 50% OFF</h3>
+                    <p>Upgrade Your Daily Carry.</p>
+                </div>
+            </div>
+            <div class="star-card">
+                <img src="images/Screenshot 2026-01-18 024501.png" alt="Innerwear" class="star-img">
+                <div class="star-info">
+                    <h3>UP TO 40% OFF</h3>
+                    <p>Daily. Distinct. Durable.</p>
+                </div>
+            </div>
+            <div class="star-card">
+                <img src="images/Screenshot 2026-01-18 024638.png" alt="Shoes" class="star-img">
+                <div class="star-info">
+                    <h3>MIN. 40% OFF</h3>
+                    <p>Clean Kicks For Busy Life.</p>
+                </div>
+            </div>
+            <div class="star-card">
+                <img src="images/Screenshot 2026-01-18 024850.png" alt="Luggage" class="star-img">
+                <div class="star-info">
+                    <h3>STARTING ₹3999</h3>
+                    <p>Sturdy Trolleys</p>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="section-heading">SHOP BY CATEGORY</h2>
+        <section class="shop-category-grid">
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 025259.png" alt="Ethnic" class="cat-img">
+                <div class="cat-details">
+                    <h4>Ethnic Wear</h4>
+                    <h3>50-80% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 025526.png" alt="Casual" class="cat-img">
+                <div class="cat-details">
+                    <h4>Casual Wear</h4>
+                    <h3>40-80% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 025614.png" alt="Men Active" class="cat-img">
+                <div class="cat-details">
+                    <h4>Men's Activewear</h4>
+                    <h3>30-70% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 025642.png" alt="Women Active" class="cat-img">
+                <div class="cat-details">
+                    <h4>Women's Activewear</h4>
+                    <h3>30-70% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 025722.png" alt="Western" class="cat-img">
+                <div class="cat-details">
+                    <h4>Western Wear</h4>
+                    <h3>40-80% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 030126.png" alt="Sports" class="cat-img">
+                <div class="cat-details">
+                    <h4>Sportswear</h4>
+                    <h3>30-80% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+             <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 030226.png" alt="Lounge" class="cat-img">
+                <div class="cat-details">
+                    <h4>Loungewear</h4>
+                    <h3>30-60% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+             <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 030332.png" alt="Inner" class="cat-img">
+                <div class="cat-details">
+                    <h4>Innerwear</h4>
+                    <h3>UP TO 70% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+             <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 030438.png" alt="Lingerie" class="cat-img">
+                <div class="cat-details">
+                    <h4>Lingerie</h4>
+                    <h3>UP TO 70% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+             <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 031015.png" alt="Watches" class="cat-img">
+                <div class="cat-details">
+                    <h4>Watches</h4>
+                    <h3>UP TO 80% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 031044.png" alt="Grooming" class="cat-img">
+                <div class="cat-details">
+                    <h4>Grooming</h4>
+                    <h3>UP TO 60% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+            <div class="cat-card">
+                <img src="images/Screenshot 2026-01-18 031235.png" alt="Beauty" class="cat-img">
+                <div class="cat-details">
+                    <h4>Beauty & Makeup</h4>
+                    <h3>UP TO 60% OFF</h3>
+                    <span>Shop Now</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h5>Online Shopping</h5>
+                <ul>
+                    <li><a href="#">Men</a></li>
+                    <li><a href="#">Women</a></li>
+                    <li><a href="#">Kids</a></li>
+                    <li><a href="#">Home & Living</a></li>
+                    <li><a href="#">Beauty</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Customer Policies</h5>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">T&C</a></li>
+                    <li><a href="#">Terms Of Use</a></li>
+                    <li><a href="#">Track Orders</a></li>
+                    <li><a href="#">Shipping</a></li>
+                    <li><a href="#">Cancellation</a></li>
+                    <li><a href="#">Returns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Experience Myntra App</h5>
+                <div class="app-links">
+                    <img src="images/channels4_profile.jpg" alt="Google Play">
+                    <img src="images/images.jpg" alt="App Store">
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="seo-text">
+                <h6>ONLINE SHOPPING MADE EASY AT MYNTRA</h6>
+                <p>If you would like to experience the best of online shopping for men, women and kids in India, you are at the right place. Myntra is the ultimate destination for fashion and lifestyle, being host to a wide array of merchandise including clothing, footwear, accessories, jewellery, personal care products and more.</p>
+                
+                <h6>BEST ONLINE SHOPPING SITE IN INDIA FOR FASHION</h6>
+                <p>Be it clothing, footwear or accessories, Myntra offers you the ideal combination of fashion and functionality for men, women and kids. You will realise that the sky is the limit when it comes to the types of outfits that you can purchase for different occasions.</p>
+            </div>
+            <p style="text-align: center; font-size: 12px; color: #94969f;">&copy; 2026 www.myntra.com. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        
+        // --- ANIMATION 1: SCROLL REVEAL ---
+        // We use IntersectionObserver for better performance than 'onscroll'
+        
+        const observerOptions = {
+            threshold: 0.15, // Trigger when 15% of the element is visible
+            rootMargin: "0px 0px -50px 0px" // Offset slightly so it triggers before bottom
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add delay based on index for a "staggered" effect in grids
+                    // We check if the parent is a grid to apply staggering
+                    const isGridItem = entry.target.classList.contains('cat-card') || 
+                                     entry.target.classList.contains('star-card') ||
+                                     entry.target.classList.contains('circle-item');
+                    
+                    if (isGridItem) {
+                        // Calculate a small delay based on position in the row to stagger
+                        // Note: Real index calculation is complex, using a fixed small delay works well visually
+                        setTimeout(() => {
+                            entry.target.classList.add('active');
+                        }, 100); 
+                    } else {
+                        entry.target.classList.add('active');
+                    }
+                    
+                    // Stop observing once animated
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Select elements to animate
+        const animatedElements = document.querySelectorAll(
+            '.circle-item, .star-card, .cat-card, .section-heading, .hero-banner'
+        );
+
+        // Attach observer to elements
+        animatedElements.forEach(el => {
+            el.classList.add('reveal-item'); // Add base CSS class via JS
+            observer.observe(el);
+        });
+
+
+        // --- ANIMATION 2: DYNAMIC SEARCH BAR ---
+        const searchInput = document.querySelector('.search-input');
+        
+        if(searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.classList.add('focused');
+                // Optional: You could animate the parent .search-bar width here too
+            });
+
+            searchInput.addEventListener('blur', () => {
+                searchInput.classList.remove('focused');
+            });
+        }
+    });
+</script>
+    
+</body>
+</html>
